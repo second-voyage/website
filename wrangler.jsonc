@@ -1,0 +1,13 @@
+{
+  // Static site on Cloudflare Workers (assets only, no Worker code)
+  "name": "second-voyage",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "build": { "command": "npm run build" },
+  "routes": [
+    { "pattern": "2ndvoyage.com", "custom_domain": true },
+    { "pattern": "www.2ndvoyage.com", "custom_domain": true }
+  ],
+  "assets": { "directory": "./public", "not_found_handling": "404-page" }
+}
