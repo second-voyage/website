@@ -9,7 +9,7 @@ const b=await chromium.launch({executablePath:process.argv[2],args:['--use-angle
 const shot=async(w,h,dx,dy,s)=>{const p=await b.newPage({viewport:{width:w,height:h}});await p.goto(`file://${tmp}/i.html?w=${w}&h=${h}&dx=${dx}&dy=${dy}&s=${s}`);await p.waitForFunction('window.DONE',null,{timeout:20000});const i=await p.screenshot({omitBackground:true});await p.close();return i};
 const sky=(w,h,stops)=>Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="g" x2="0" y2="1">${stops.map(([c,o])=>`<stop stop-color="${c}" offset="${o}"/>`).join('')}</linearGradient></defs><path fill="url(#g)" d="M0 0h${w}v${h}H0z"/></svg>`);
 await sharp(await shot(1800,1000,.412,.06,.8)).webp({quality:82}).toFile(out+'still.webp');
-await sharp(await shot(900,1100,.02,.1,.86)).webp({quality:82}).toFile(out+'still-tall.webp');
+await sharp(await shot(900,1100,.02,.1,.8)).webp({quality:82}).toFile(out+'still-tall.webp');
 const logo=await sharp(sky(2048,2048,[[gold[1],0],[gold[1],1]])).composite([{input:await shot(2048,2048,.02,.005,.9)}]).png().toBuffer();
 await sharp(logo).resize(1024).png({compressionLevel:9}).toFile(out+'logo.png');await sharp(logo).resize(180).png().toFile(out+'touch-icon.png');
 const font=fs.readFileSync('public/fonts/bricolage.woff2').toString('base64'),wide=async(w,h,dx,dy,s,css,file)=>{const ship=(await shot(w,h,dx,dy,s)).toString('base64'),p=await b.newPage({viewport:{width:w,height:h}});

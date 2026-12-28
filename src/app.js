@@ -13,7 +13,7 @@ export function build(canvas,hull,{alpha=true}={}){
  const s=new T.Scene();s.add(new T.HemisphereLight('#e8f6ff','#c79a72',1.9));
  const l=new T.DirectionalLight('#fff1d6',3.1);l.position.set(2.6,3,1.7);l.castShadow=true;l.shadow.mapSize.set(2048,2048);Object.assign(l.shadow.camera,{left:-1.3,right:1.3,top:1.5,bottom:-1});l.shadow.bias=-.0004;l.shadow.normalBias=.008;s.add(l);
  const foam=makeFoam(hull,WATER),{ship,rig,pole,wave}=makeShip(hull);
- const boat=new T.Group();boat.add(ship);ship.position.y=-WATER;s.add(boat,foam);foam.position.y=.006;pole.rotation.y=.45;
+ const boat=new T.Group();boat.add(ship);ship.position.y=-WATER;s.add(boat,foam);foam.position.y=.006;pole.rotation.y=Math.PI+.45;
  const {sea,move}=makeSea(26,9.4,.27,'#1583a0','#46b3bd',0,-.9);sea.rotation.y=Math.PI/2-AZ;sea.position.set(.9*Math.cos(AZ),0,.9*Math.sin(AZ));s.add(sea);
  const c=new T.PerspectiveCamera(20,1,.1,60),look=new T.Vector3(),aim={x:0,y:0},at={x:0,y:0};
  let W=0,H=0;
