@@ -5,7 +5,9 @@
   "workers_dev": false,
   "preview_urls": false,
   "build": { "command": "npm run build" },
-  // www.2ndvoyage.com is a Worker of its own, in www/, that redirects here
-  "routes": [{ "pattern": "2ndvoyage.com", "custom_domain": true }],
+  "routes": [
+    { "pattern": "2ndvoyage.com", "custom_domain": true },
+    { "pattern": "www.2ndvoyage.com", "custom_domain": true }
+  ],
   "assets": { "directory": "./public", "not_found_handling": "404-page" }
 }

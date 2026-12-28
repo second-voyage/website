@@ -5,8 +5,7 @@
   "scripts": {
     "build": "esbuild src/app.js --bundle --minify --format=esm --outfile=public/app.js",
     "dev": "npm run build && wrangler dev",
-    "deploy": "wrangler deploy",
-    "deploy:www": "wrangler deploy --config www/wrangler.jsonc"
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
