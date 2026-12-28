@@ -4,7 +4,7 @@ const PAGES = "https://second-voyage.github.io";
 const GAMES = { "open-fire": "openfire", "sea-legends": "sea-legends", "havets-hersker": "havets-hersker" };
 
 const ASKED = ["accept", "if-none-match", "if-modified-since", "range"];
-const ANSWERED = ["accept-ranges", "cache-control", "content-encoding", "content-length", "content-range", "content-type", "etag", "last-modified"];
+const ANSWERED = ["accept-ranges", "content-encoding", "content-length", "content-range", "content-type", "etag", "last-modified"];
 const only = (names, headers) => names.filter((n) => headers.has(n)).map((n) => [n, headers.get(n)]);
 
 export default {
@@ -25,6 +25,7 @@ export default {
     if (page.status === 404) return env.ASSETS.fetch(request);
 
     const answer = new Response(page.body, { status: page.status, headers: only(ANSWERED, page.headers) });
+    answer.headers.set("Cache-Control", "max-age=600"); // Cloudflare turns GitHub's ten minutes into four hours for browsers
     answer.headers.set("X-Content-Type-Options", "nosniff");
     answer.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
     return answer;
