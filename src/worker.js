@@ -25,7 +25,7 @@ export default {
     if (page.status === 404) return env.ASSETS.fetch(request);
 
     const answer = new Response(page.body, { status: page.status, headers: only(ANSWERED, page.headers) });
-    answer.headers.set("Cache-Control", "max-age=600"); // Cloudflare turns GitHub's ten minutes into four hours for browsers
+    answer.headers.set("Cache-Control", page.status < 400 ? "max-age=600" : "no-store"); // Cloudflare turns GitHub's ten minutes into four hours for browsers
     answer.headers.set("X-Content-Type-Options", "nosniff");
     answer.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
     return answer;
