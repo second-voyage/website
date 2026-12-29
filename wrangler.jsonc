@@ -1,7 +1,6 @@
 {
-  // Static site on Cloudflare Workers. Only the games' own pages go through code, src/worker.js
+  // Static site on Cloudflare Workers: the files in public/, without code
   "name": "second-voyage",
-  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "preview_urls": false,
@@ -12,12 +11,6 @@
   ],
   "assets": {
     "directory": "./public",
-    "binding": "ASSETS",
-    "not_found_handling": "404-page",
-    "run_worker_first": [
-      "/open-fire", "/open-fire/*",
-      "/sea-legends", "/sea-legends/*",
-      "/havets-hersker", "/havets-hersker/*"
-    ]
+    "not_found_handling": "404-page"
   }
 }
