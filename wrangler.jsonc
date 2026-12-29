@@ -4,7 +4,7 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "preview_urls": false,
-  "build": { "command": "npm run build" },
+  "build": { "command": "pnpm run build" },
   "routes": [
     { "pattern": "2ndvoyage.com", "custom_domain": true },
     { "pattern": "www.2ndvoyage.com", "custom_domain": true }

@@ -1,5 +1,5 @@
 // Makes the logo, the share picture and the still pictures of the ship from the scene of the web page.
-// npm install --no-save playwright-core sharp && node art/pictures.mjs <path of a Chromium>
+// pnpm add -D playwright-core sharp && node art/pictures.mjs <path of a Chromium>; git restore package.json pnpm-lock.yaml pnpm-workspace.yaml
 import {execFileSync} from 'node:child_process';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
 import {chromium} from 'playwright-core';import sharp from 'sharp';
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'pictures-')),out='public/images/',gold=['#fab52f','#fbbf45','#fdd98a'];
