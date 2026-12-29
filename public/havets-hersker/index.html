@@ -1,0 +1,264 @@
+<!doctype html>
+<!--
+	The game's web page, https://2ndvoyage.com/havets-hersker/, with its pictures and fonts in images/ and fonts/. It loads nothing from others. The script at the end asks GitHub for the latest release and
+	puts in its version and files, so a release needs no change here. Until there is one, the page says so. Where the pictures come from:
+	DEVELOPMENT.md in the game's repository, "The web page".
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Havets Hersker</title>
+<meta name="description" content="A remake of the 1997 strategy game of trade and war at sea, also known as Herrscher der Meere. For Windows, macOS and Linux, with your own copy of the original.">
+<meta name="theme-color" content="#b0d7de">
+<link rel="canonical" href="https://2ndvoyage.com/havets-hersker/">
+<link rel="icon" href="images/icon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Havets Hersker">
+<meta property="og:description" content="A remake of the 1997 strategy game of trade and war at sea. For Windows, macOS and Linux, with your own copy of the original.">
+<meta property="og:url" content="https://2ndvoyage.com/havets-hersker/">
+<meta property="og:image" content="https://2ndvoyage.com/havets-hersker/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/im_fell_english.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* One view from the sky down: the title in the sky, the game's own harbor, and below it the open sea, where everything lies on the game's scrolls and planks. */
+@font-face { font-family: "IM Fell English"; src: url(fonts/im_fell_english.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url(fonts/eb_garamond.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+:root { color-scheme: light; --sky: #4257a7; --sea: #35618f; --deep: #17304f; --foam: #f3e8cf; --gold: #ffc65c; --ink: #38230f; --rust: #7c2a12; --wood: #54321a; }
+* { box-sizing: border-box; }
+html { background: var(--deep); }
+body { margin: 0; background: linear-gradient(transparent 30%, var(--deep) 96%), url(images/sea.webp) 50% 0 / 1152px, var(--sea); color: var(--foam); font: 500 21px/1.45 "EB Garamond", Garamond, Georgia, serif; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+.framed { border: 4px solid var(--wood); box-shadow: 0 5px 14px rgba(8, 20, 36, .45); }
+a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: #fff; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
+h2, h3, .plank b { font-family: "IM Fell English", "EB Garamond", Georgia, serif; font-weight: 400; line-height: 1.12; }
+h2 { font-size: 42px; margin-bottom: 16px; }
+h3 { font-size: 26px; margin-bottom: 4px; }
+p, li, dd { text-wrap: pretty; }
+p + p { margin-top: 12px; }
+.wrap { width: min(1200px, 100% - 56px); margin-inline: auto; }
+
+/* The harbor's own sky fades up into the page's, and its water down into the page's sea. A window so wide that the picture is cut at the top has less sky to fade in: the roofs begin at 900px - 33vw. */
+.top { background: linear-gradient(var(--sky) 60%, transparent 60%); padding-top: 30px; text-align: center; color: var(--foam); }
+.title { width: min(760px, 88vw); margin: 0 auto; }
+.say { position: relative; z-index: 1; margin: 2px auto 0; padding: 0 20px; font-size: 25px; line-height: 1.25; text-wrap: balance; }
+.view img { width: 100%; height: clamp(300px, 41.95vw, 900px); margin-top: -18px; object-fit: cover; object-position: 38% 100%; mask-image: linear-gradient(transparent, #000 min(22%, max(40px, 900px - 33vw)), #000 90%, transparent); }
+
+.get { position: relative; margin-top: -34px; text-align: center; }
+.get nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
+/* The game's planks, their torn ends kept and the middle as wide as it has to be. */
+.plank { flex: 0 1 310px; padding: 19px 34px 24px; border: 0 solid transparent; border-image: url(images/plank1.webp) 0 72 0 60 fill / 0 38px 0 32px; color: var(--gold); text-decoration: none; text-shadow: 0 2px 2px #2b1405, 0 0 6px #2b1405; }
+.plank:nth-child(3n+2) { border-image-source: url(images/plank2.webp); }
+.plank:nth-child(3n) { border-image-source: url(images/plank3.webp); }
+.plank b { display: block; font-size: 34px; line-height: 1; }
+.plank small { display: block; margin-top: 3px; color: var(--foam); font-size: 18px; line-height: 1.1; }
+.plank[href]:hover, .plank.mine[href] { filter: brightness(1.16); }
+.plank:not([href]) b { color: #e9c98b; }
+.status { margin-top: 12px; color: var(--gold); font: 400 26px/1.2 "IM Fell English", "EB Garamond", Georgia, serif; }
+.version { margin-top: 2px; font-size: 20px; }
+.version a { margin-left: 14px; }
+
+.intro { padding: 64px 0 74px; text-align: center; font-size: 26px; line-height: 1.4; }
+.intro p { max-width: 33em; margin-inline: auto; text-wrap: pretty; }
+
+.looks { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: 28px 52px; }
+.both { position: relative; --at: 50%; }
+.both img { width: 100%; }
+.both .over { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--at)); }
+.both::after { content: ""; position: absolute; inset: 0 auto 0 var(--at); width: 4px; margin-left: -2px; background: var(--wood); }
+.both .wheel { position: absolute; z-index: 1; top: 50%; left: var(--at); width: 92px; margin: -46px 0 0 -46px; rotate: calc((var(--turn, 50) - 50) * 3.6deg); filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .55)); }
+.both input { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.both:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 5px; }
+.names { display: flex; justify-content: space-between; margin-top: 8px; font-size: 20px; }
+
+.pictures { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 26px; padding-top: 84px; }
+.pictures li:first-child { grid-column: 1 / -1; }
+.pictures img { width: 100%; }
+figcaption { margin-top: 8px; font-size: 20px; }
+
+.scrolls { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 36px; padding-top: 84px; }
+.scrolls > * { container-type: inline-size; }
+/* The game's scroll, 936 pixels wide in its picture: the rolls and the drawn ships keep their shape, and the paper between them is as long as the words. */
+.scroll { --px: calc(100cqw / 936); height: 100%; padding: calc(158 * var(--px)) calc(100 * var(--px)) calc(150 * var(--px)); border: 0 solid transparent; border-image: url(images/scroll.webp) 214 0 780 fill / calc(214 * var(--px)) 0 calc(780 * var(--px)); color: var(--ink); }
+.scroll h2 { color: var(--rust); }
+.scroll a { color: var(--rust); }
+.scroll a:hover { color: #000; }
+.scroll dl { margin: 0; }
+.scroll dt { font-weight: 700; }
+.scroll dd { margin: 0 0 11px; }
+.steps { margin-top: 18px; counter-reset: step; }
+.steps li { position: relative; padding: 0 0 10px 38px; counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; left: 4px; top: -3px; color: var(--rust); font: 400 32px/1.1 "IM Fell English", Georgia, serif; }
+
+.install { padding-top: 88px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 44px; }
+.three h3 { color: var(--gold); }
+footer.wrap { padding: 96px 0 56px; text-align: center; font-size: 19px; }
+footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 34px; margin-bottom: 18px; font-size: 22px; }
+footer p { max-width: 46em; margin-inline: auto; text-wrap: balance; }
+
+@media (max-width: 960px) {
+	.looks, .scrolls { grid-template-columns: minmax(0, 1fr); }
+	.scrolls { width: min(640px, 100% - 24px); }
+	.three { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+	body { font-size: 19px; }
+	.framed { border-width: 3px; }
+	.wrap { width: calc(100% - 36px); }
+	.top { padding-top: 22px; }
+	.say { font-size: 20px; }
+	.view img { margin-top: -6px; }
+	.get { margin-top: -14px; }
+	.intro { padding: 44px 0 54px; font-size: 22px; }
+	h2 { font-size: 34px; }
+	.both .wheel { width: 68px; margin: -34px 0 0 -34px; }
+	.pictures, .scrolls, .install { padding-top: 58px; }
+	.scrolls { width: calc(100% - 12px); }
+	.pictures, .three { grid-template-columns: minmax(0, 1fr); }
+	.scroll { padding: calc(190 * var(--px)) calc(96 * var(--px)) calc(190 * var(--px)); }
+}
+</style>
+</head>
+<body>
+<header class="top">
+	<h1><img class="title" src="images/title.webp" width="1200" height="228" alt="Havets Hersker"></h1>
+	<p class="say">The strategy game of 1997 about trade and war at sea, made anew</p>
+	<div class="view"><img src="images/harbor.webp" width="2560" height="1074" fetchpriority="high" alt="A walled town above its harbor, with a fort, a trading office, and a fleet of five ships at anchor"></div>
+</header>
+
+<div class="get wrap">
+	<nav aria-label="Download">
+		<a class="plank" id="windows" href="https://github.com/second-voyage/havets-hersker/releases/latest"><b>Windows</b><small>zip</small></a>
+		<a class="plank" id="mac" href="https://github.com/second-voyage/havets-hersker/releases/latest"><b>macOS</b><small>zip</small></a>
+		<a class="plank" id="linux" href="https://github.com/second-voyage/havets-hersker/releases/latest"><b>Linux</b><small>tar.gz</small></a>
+	</nav>
+	<p class="status">In active development</p>
+	<p class="version" id="version">Free, for your own copy of the original</p>
+</div>
+
+<main>
+	<div class="intro wrap">
+		<p>Around the year 1500 you lead a seafaring nation. You carry goods from port to port, build trading offices and workshops, and fit out a fleet. With your rivals you make treaties, or you fight them at sea and take their ports.</p>
+		<p>The remake follows <i>Herrscher der Meere</i>, in Norway <i>Havets Hersker</i>, screen by screen. Its rules and its computer opponents are recovered from the original program, not guessed.</p>
+	</div>
+
+	<section class="looks wrap">
+		<div>
+			<div class="both framed" id="both">
+				<img src="images/town-classic.webp" width="1280" height="960" loading="lazy" alt="A town and its workshops in the classic look">
+				<img class="over" src="images/town-ny.webp" width="1280" height="960" loading="lazy" alt="The same town in the new look">
+				<img class="wheel" src="images/wheel.webp" width="216" height="216" alt="">
+				<input type="range" min="0" max="100" value="50" aria-label="How much of the picture is in the classic look">
+			</div>
+			<p class="names" aria-hidden="true"><span>Classic</span><span>New</span></p>
+		</div>
+		<div>
+			<h2>Two looks</h2>
+			<p>Classic is the original’s own pictures, which your graphics card makes four times as sharp. New is every screen drawn again, after the original’s.</p>
+			<p>You can switch whenever you like, also in the middle of a game.</p>
+		</div>
+	</section>
+
+	<ul class="pictures wrap" aria-label="Pictures of the game in the new look">
+		<li><figure><img class="framed" src="images/chart.webp" width="1920" height="1080" loading="lazy" alt="The sea chart around Britain, with a fleet’s orders and stores on a scroll"><figcaption>A fleet leaves England</figcaption></figure></li>
+		<li><figure><img class="framed" src="images/harbor-boards.webp" width="1280" height="720" loading="lazy" alt="London’s harbor with a ship being fitted out"><figcaption>Fitting out in London</figcaption></figure></li>
+		<li><figure><img class="framed" src="images/battle.webp" width="1040" height="585" loading="lazy" alt="Ships with blue sails and ships with red sails fire at each other"><figcaption>A battle at sea</figcaption></figure></li>
+	</ul>
+
+	<div class="scrolls wrap">
+		<section><div class="scroll">
+			<h2>In the game</h2>
+			<dl>
+				<dt>Eleven charts</dt><dd>The Baltic, the whole world of 1500, and nine more.</dd>
+				<dt>Friends on the same machine</dt><dd>Take turns in a hot seat, or play alone against the computer. Online play is built, but has not been tried between two machines yet.</dd>
+				<dt>Five languages</dt><dd>It starts in English. Open Settings on the start menu and turn Language for the Norwegian, Swedish, Danish and Finnish your copy has, each with its own speech.</dd>
+				<dt>Films, music and speech</dt><dd>All of the original’s, from your own copy.</dd>
+				<dt>A little more comfort</dt><dd>Wide windows, quick save and quick load, and a saved game every month.</dd>
+			</dl>
+		</div></section>
+		<section><div class="scroll">
+			<h2>You need the original</h2>
+			<p>You need your own copy of the original: the game reads it once and changes nothing in it.</p>
+			<p>It has to be version 1.3, in one of its Nordic editions: <i>Havets Hersker</i>, <i>Havets Vargar</i>, <i>Havets Herre</i> or <i>Merien Valtias</i>. The disc will do, an image of it, or a folder with its files. The German <i>Herrscher der Meere</i> will not.</p>
+			<ol class="steps">
+				<li>Download the game for your system and unpack it.</li>
+				<li>Start it and point at your copy. It only asks the first time.</li>
+				<li>Let your graphics card sharpen the pictures, or play at once and leave that for another day.</li>
+			</ol>
+		</div></section>
+	</div>
+
+	<section class="install wrap">
+		<h2>Install</h2>
+		<div class="three">
+			<div><h3>Windows</h3><p>Start Havets Hersker.exe. If Windows does not know it, choose More info, then Run anyway.</p></div>
+			<div><h3>macOS</h3><p>Open Havets Hersker.app, on Apple Silicon or Intel. Apple has checked it, so it opens like any other app.</p></div>
+			<div><h3>Linux</h3><p>Start HavetsHersker.x86_64.</p></div>
+			<div><h3>New versions</h3><p>Download them here. The game does not have to read your copy again, unless it says so.</p></div>
+			<div><h3>Your saved games</h3><p>They stay in a folder of their own, apart from the game and from your copy.</p></div>
+			<div><h3>From source</h3><p>It is made with Godot. <a href="https://github.com/second-voyage/havets-hersker#from-source">How to run it</a></p></div>
+		</div>
+	</section>
+</main>
+
+<footer class="wrap">
+	<ul>
+		<li><a href="https://github.com/second-voyage/havets-hersker">GitHub</a></li>
+		<li><a href="https://github.com/second-voyage/havets-hersker/releases">All versions</a></li>
+		<li><a href="https://github.com/second-voyage/havets-hersker/issues">Report a mistake</a></li>
+		<li><a href="https://github.com/second-voyage/havets-hersker/blob/master/CREDITS.md">Credits</a></li>
+		<li><a href="https://github.com/second-voyage/havets-hersker/blob/master/LICENSE">License</a></li>
+		<li><a href="https://2ndvoyage.com/">More games</a></li>
+	</ul>
+	<p>Herrscher der Meere was designed by Jens Peter Evers and Matthias Koranda and produced by Attic Entertainment Software in 1997. Target Games produced the Scandinavian edition. This remake is a fan project and is not connected to them.</p>
+</footer>
+
+<script>
+const systems = { windows: /-Windows-x64\.zip$/, mac: /-macOS-universal\.zip$/, linux: /-Linux-x64\.tar\.gz$/ };  // how the names in a release end (tools/make_release.sh)
+
+function show(release) {
+	for (const [id, ending] of Object.entries(systems)) {
+		const link = document.getElementById(id), file = release.assets.find((one) => ending.test(one.name));
+		if (!file) continue;
+		link.href = file.browser_download_url;
+		link.querySelector("small").textContent = `${Math.round(file.size / 1048576)} MB, ${id === "linux" ? "tar.gz" : "zip"}`;
+	}
+	const notes = document.createElement("a");
+	notes.href = release.html_url;
+	notes.textContent = "What changed";
+	const day = new Date(release.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+	document.getElementById("version").replaceChildren(`Version ${release.tag_name.replace(/^v/, "")}, ${day} `, notes);
+}
+
+function show_none() {
+	for (const id in systems) {
+		document.getElementById(id).removeAttribute("href");
+		document.getElementById(id).querySelector("small").textContent = "coming soon";
+	}
+	document.getElementById("version").textContent = "The first version is on its way";
+}
+
+// The visitor's own system is lit.
+const system = navigator.userAgentData?.platform || navigator.platform;
+const is_tablet = navigator.maxTouchPoints > 1 && /Mac/.test(system);
+const mine = /Win/.test(system) ? "windows" : /Mac/.test(system) && !is_tablet ? "mac" : /Linux/.test(system) && !/Android/.test(navigator.userAgent) ? "linux" : "";
+if (mine) document.getElementById(mine).classList.add("mine");
+
+// The wheel goes along the town, from one look to the other.
+const both = document.getElementById("both"), wheel = both.querySelector("input");
+wheel.addEventListener("input", () => {
+	both.style.setProperty("--at", `${wheel.value}%`);
+	both.style.setProperty("--turn", wheel.value);
+});
+
+fetch("https://api.github.com/repos/second-voyage/havets-hersker/releases/latest")
+	.then((answer) => answer.ok ? answer.json().then(show) : answer.status === 404 && show_none())
+	.catch(() => {});  // the links above lead to the latest release too
+</script>
+</body>
+</html>

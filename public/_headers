@@ -6,3 +6,13 @@
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The games' own pages have their styles and script inside them, and ask GitHub for the latest release
+/open-fire/*
+  ! Content-Security-Policy
+
+/sea-legends/*
+  ! Content-Security-Policy
+
+/havets-hersker/*
+  ! Content-Security-Policy
