@@ -1,8 +1,9 @@
 <!doctype html>
 <!--
-	The game's web page, https://2ndvoyage.com/havets-hersker/, with its pictures and fonts in images/ and fonts/. It loads nothing from others. The script at the end asks GitHub for the latest release and
-	puts in its version and files, so a release needs no change here. Until there is one, the page says so. Where the pictures come from:
-	DEVELOPMENT.md in the game's repository, "The web page".
+	The game's web page, https://2ndvoyage.com/havets-hersker/, with its pictures, films and fonts in images/, films/ and fonts/. It loads
+	nothing from others. The script at the end asks GitHub for the latest release and puts in its version and files, so a release needs no
+	change here. Until there is one, the page says so. Where the pictures and films come from: DEVELOPMENT.md in the game's repository,
+	"The web page".
 -->
 <html lang="en">
 <head>
@@ -10,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Havets Hersker</title>
 <meta name="description" content="A remake of the 1997 strategy game of trade and war at sea, also known as Herrscher der Meere. For Windows, macOS and Linux, with your own copy of the original.">
-<meta name="theme-color" content="#b0d7de">
+<meta name="theme-color" content="#4257a7">
 <link rel="canonical" href="https://2ndvoyage.com/havets-hersker/">
 <link rel="icon" href="images/icon.png" type="image/png">
 <meta property="og:type" content="website">
@@ -21,106 +22,178 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/im_fell_english.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* One view from the sky down: the title in the sky, the game's own harbor, and below it the open sea, where everything lies on the game's scrolls and planks. */
+/* The title in the sky over the game's own harbor, and below it one long sheet of the paper that the game's boards are made of, torn at the top. */
 @font-face { font-family: "IM Fell English"; src: url(fonts/im_fell_english.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "EB Garamond"; src: url(fonts/eb_garamond.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
-:root { color-scheme: light; --sky: #4257a7; --sea: #35618f; --deep: #17304f; --foam: #f3e8cf; --gold: #ffc65c; --ink: #38230f; --rust: #7c2a12; --wood: #54321a; }
+:root { color-scheme: light; --sky: #4257a7; --paper: #e2bc78; --foam: #f3e8cf; --gold: #ffc65c; --ink: #38230f; --rust: #7c2a12; --wood: #54321a; --fell: "IM Fell English", "EB Garamond", Georgia, serif; }
 * { box-sizing: border-box; }
-html { background: var(--deep); }
-body { margin: 0; background: linear-gradient(transparent 30%, var(--deep) 96%), url(images/sea.webp) 50% 0 / 1152px, var(--sea); color: var(--foam); font: 500 21px/1.45 "EB Garamond", Garamond, Georgia, serif; }
-h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+html { background: var(--paper); scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); font: 500 21px/1.45 "EB Garamond", Garamond, Georgia, serif; overflow-x: hidden; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-img { display: block; max-width: 100%; height: auto; }
-.framed { border: 4px solid var(--wood); box-shadow: 0 5px 14px rgba(8, 20, 36, .45); }
-a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { color: #fff; }
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
-h2, h3, .plank b { font-family: "IM Fell English", "EB Garamond", Georgia, serif; font-weight: 400; line-height: 1.12; }
-h2 { font-size: 42px; margin-bottom: 16px; }
-h3 { font-size: 26px; margin-bottom: 4px; }
+img, video { display: block; max-width: 100%; height: auto; }
+.framed { border: 4px solid var(--wood); box-shadow: 0 5px 14px rgba(56, 30, 8, .5); }
+a { color: var(--rust); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: #000; }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; border-radius: 2px; }
+h2, h3, dt { font-family: var(--fell); font-weight: 400; line-height: 1.12; }
+h2, dt, .install h3 { color: var(--rust); }
+h2 { font-size: 46px; margin-bottom: 14px; text-wrap: balance; }
+h3, dt { font-size: 28px; margin-bottom: 4px; }
 p, li, dd { text-wrap: pretty; }
 p + p { margin-top: 12px; }
 .wrap { width: min(1200px, 100% - 56px); margin-inline: auto; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 
-/* The harbor's own sky fades up into the page's, and its water down into the page's sea. A window so wide that the picture is cut at the top has less sky to fade in: the roofs begin at 900px - 33vw. */
-.top { background: linear-gradient(var(--sky) 60%, transparent 60%); padding-top: 30px; text-align: center; color: var(--foam); }
+/* The harbor's own sky fades up into the page's. A window so wide that the picture is cut at the top has less sky to fade in: the roofs begin at 900px - 33vw. */
+.top { position: relative; background: var(--sky); padding-top: 30px; color: var(--foam); text-align: center; }
 .title { width: min(760px, 88vw); margin: 0 auto; }
 .say { position: relative; z-index: 1; margin: 2px auto 0; padding: 0 20px; font-size: 25px; line-height: 1.25; text-wrap: balance; }
-.view img { width: 100%; height: clamp(300px, 41.95vw, 900px); margin-top: -18px; object-fit: cover; object-position: 38% 100%; mask-image: linear-gradient(transparent, #000 min(22%, max(40px, 900px - 33vw)), #000 90%, transparent); }
+.view video { width: 100%; height: clamp(300px, 41.95vw, 900px); margin-top: -18px; object-fit: cover; object-position: 38% 100%; mask-image: linear-gradient(transparent, #000 min(22%, max(40px, 900px - 33vw))); }
 
-.get { position: relative; margin-top: -34px; text-align: center; }
-.get nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
+/* The paper goes on without an edge, browned at the sides. The strip with its torn end begins above it, over the harbor. */
+.paper { position: relative; isolation: isolate; background: url(images/paper.webp) 50% 0 / 1200px, var(--paper); }
+.paper::before, .paper::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.paper::before { inset: -50px 0 auto; height: 140px; background: url(images/edge.webp) 50% 0 / 1200px 140px repeat-x; }
+.paper::after { inset: 0; background: linear-gradient(90deg, rgba(104, 56, 16, .34), transparent 70px, transparent calc(100% - 70px), rgba(104, 56, 16, .34)); mask-image: linear-gradient(transparent, #000 160px); }
+
+.get { position: relative; text-align: center; }
+.paper > .get { padding-top: 34px; }
+.planks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
 /* The game's planks, their torn ends kept and the middle as wide as it has to be. */
 .plank { flex: 0 1 310px; padding: 19px 34px 24px; border: 0 solid transparent; border-image: url(images/plank1.webp) 0 72 0 60 fill / 0 38px 0 32px; color: var(--gold); text-decoration: none; text-shadow: 0 2px 2px #2b1405, 0 0 6px #2b1405; }
 .plank:nth-child(3n+2) { border-image-source: url(images/plank2.webp); }
 .plank:nth-child(3n) { border-image-source: url(images/plank3.webp); }
-.plank b { display: block; font-size: 34px; line-height: 1; }
+.plank b { display: block; font: 400 34px/1 var(--fell); }
 .plank small { display: block; margin-top: 3px; color: var(--foam); font-size: 18px; line-height: 1.1; }
 .plank[href]:hover, .plank.mine[href] { filter: brightness(1.16); }
 .plank:not([href]) b { color: #e9c98b; }
-.status { margin-top: 12px; color: var(--gold); font: 400 26px/1.2 "IM Fell English", "EB Garamond", Georgia, serif; }
-.version { margin-top: 2px; font-size: 20px; }
-.version a { margin-left: 14px; }
+.own { margin-top: 14px; font: 400 27px/1.25 var(--fell); }
+.version { margin-top: 6px; font-size: 19px; }
+.version a { margin-left: 12px; white-space: nowrap; }
+.films { margin-left: 12px; white-space: nowrap; text-decoration: underline 1px; text-underline-offset: 3px; }
+.films:hover { color: #000; }
 
-.intro { padding: 64px 0 74px; text-align: center; font-size: 26px; line-height: 1.4; }
-.intro p { max-width: 33em; margin-inline: auto; text-wrap: pretty; }
+.intro { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; padding-top: 74px; font-size: 25px; line-height: 1.4; }
+.intro p + p { margin: 0; }
 
-.looks { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: 28px 52px; }
+/* Two pictures, the second hung lower. */
+.ashore { display: grid; grid-template-columns: 7fr 6fr; gap: 0 56px; padding-top: 64px; }
+.ashore > :last-child { margin-top: 150px; }
+.ashore img { width: 100%; margin-bottom: 20px; }
+.ashore p { max-width: 27em; }
+
+.battle { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 56px; align-items: center; padding-top: 90px; }
+.battle video { width: 100%; }
+
+.ships { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: 90px 0 100px; }
+.ships video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #6f8ba3; }
+.ships figcaption { min-height: 3.1em; margin-top: 12px; }
+.ships figcaption b { font: 400 28px/1 var(--fell); margin-right: 8px; }
+.fleet { width: 100%; border-collapse: collapse; }
+.fleet th, .fleet td { padding: 7px 0 7px 6px; text-align: right; font-weight: 500; }
+.fleet thead th { padding-block: 0 4px; font-size: .8em; line-height: 1.1; vertical-align: bottom; }
+.fleet th:first-child { padding-left: 8px; text-align: left; }
+.fleet td:last-child, .fleet thead th:last-child { padding-right: 8px; }
+.fleet tbody th { font: 400 1.22em/1.1 var(--fell); color: var(--rust); }
+.fleet tbody tr { cursor: pointer; border-top: 1px solid rgba(124, 42, 18, .28); }
+.fleet tbody tr:hover, .fleet .on { background: rgba(124, 42, 18, .13); }
+.fleet .on th button { text-decoration: underline 2px; text-underline-offset: 4px; }
+
+/* The captain's table, as wide as the window, or on a small one only the chart. Another chart is laid over the first. */
+.charts h2 { margin-bottom: 8px; }
+.table { position: relative; box-sizing: content-box; overflow: hidden; margin: 30px 0 22px; aspect-ratio: 64 / 27; border-block: 4px solid var(--wood); box-shadow: 0 5px 14px rgba(56, 30, 8, .5); }
+.table img { position: absolute; top: 0; left: 50%; height: 100%; width: auto; max-width: none; translate: -50%; }
+.table .laid { opacity: 0; transition: opacity .35s; }
+.table .laid.on { opacity: 1; }
+.pick { display: flex; flex-wrap: wrap; gap: 2px 26px; }
+.pick button { padding: 5px 0 3px; border-bottom: 2px solid transparent; font: 400 25px/1.15 var(--fell); }
+.pick button:hover { color: #000; }
+.pick [aria-pressed=true] { color: var(--rust); border-color: var(--rust); }
+.charts .pick { justify-content: center; gap: 2px 22px; }
+.charts .pick button { font-size: 23px; }
+.charts .count { margin-top: 10px; padding-bottom: 96px; text-align: center; }
+
+/* The seven promotions side by side, the chosen one opened to the whole picture. */
+.ranks p { max-width: 34em; }
+.climb { display: flex; gap: 10px; width: min(1560px, 100% - 56px); height: 480px; margin: 30px auto 0; }
+.climb li { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; transition: flex-grow .5s cubic-bezier(.3, .7, .2, 1); }
+.climb .on { flex-grow: 4.6; }
+.climb button { display: flex; flex-direction: column; height: 100%; width: 100%; text-align: center; }
+.climb img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: cover; object-position: var(--man) 50%; }
+.climb span { display: grid; align-items: center; height: 58px; font: 400 23px/1.05 var(--fell); }
+.climb .on span { color: var(--rust); }
+
+.looks { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: center; gap: 28px 52px; padding-top: 110px; }
+.looks .pick { flex-direction: column; align-items: flex-start; margin-top: 22px; }
 .both { position: relative; --at: 50%; }
 .both img { width: 100%; }
 .both .over { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--at)); }
 .both::after { content: ""; position: absolute; inset: 0 auto 0 var(--at); width: 4px; margin-left: -2px; background: var(--wood); }
 .both .wheel { position: absolute; z-index: 1; top: 50%; left: var(--at); width: 92px; margin: -46px 0 0 -46px; rotate: calc((var(--turn, 50) - 50) * 3.6deg); filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .55)); }
 .both input { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
-.both:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 5px; }
+.both:has(input:focus-visible) { outline: 3px solid var(--rust); outline-offset: 5px; }
 .names { display: flex; justify-content: space-between; margin-top: 8px; font-size: 20px; }
 
-.pictures { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 26px; padding-top: 84px; }
-.pictures li:first-child { grid-column: 1 / -1; }
-.pictures img { width: 100%; }
-figcaption { margin-top: 8px; font-size: 20px; }
+.also { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 48px; padding-top: 100px; }
 
-.scrolls { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 36px; padding-top: 84px; }
-.scrolls > * { container-type: inline-size; }
-/* The game's scroll, 936 pixels wide in its picture: the rolls and the drawn ships keep their shape, and the paper between them is as long as the words. */
-.scroll { --px: calc(100cqw / 936); height: 100%; padding: calc(158 * var(--px)) calc(100 * var(--px)) calc(150 * var(--px)); border: 0 solid transparent; border-image: url(images/scroll.webp) 214 0 780 fill / calc(214 * var(--px)) 0 calc(780 * var(--px)); color: var(--ink); }
-.scroll h2 { color: var(--rust); }
-.scroll a { color: var(--rust); }
-.scroll a:hover { color: #000; }
-.scroll dl { margin: 0; }
-.scroll dt { font-weight: 700; }
-.scroll dd { margin: 0 0 11px; }
+.start { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 40px 56px; padding-top: 100px; scroll-margin-top: -40px; }
 .steps { margin-top: 18px; counter-reset: step; }
 .steps li { position: relative; padding: 0 0 10px 38px; counter-increment: step; }
-.steps li::before { content: counter(step); position: absolute; left: 4px; top: -3px; color: var(--rust); font: 400 32px/1.1 "IM Fell English", Georgia, serif; }
+.steps li::before { content: counter(step); position: absolute; left: 4px; top: -3px; color: var(--rust); font: 400 32px/1.1 var(--fell); }
+.install { display: grid; gap: 20px; padding-top: 12px; }
+.install .mine { order: -1; }
 
-.install { padding-top: 88px; }
-.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 44px; }
-.three h3 { color: var(--gold); }
-footer.wrap { padding: 96px 0 56px; text-align: center; font-size: 19px; }
+.again { padding-top: 90px; }
+footer.wrap { padding: 90px 0 56px; text-align: center; font-size: 19px; }
 footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 34px; margin-bottom: 18px; font-size: 22px; }
 footer p { max-width: 46em; margin-inline: auto; text-wrap: balance; }
 
 @media (max-width: 960px) {
-	.looks, .scrolls { grid-template-columns: minmax(0, 1fr); }
-	.scrolls { width: min(640px, 100% - 24px); }
-	.three { grid-template-columns: 1fr 1fr; }
+	.ashore { gap: 0 32px; }
+	.ashore > :last-child { margin-top: 90px; }
+	.ships, .looks, .start { grid-template-columns: minmax(0, 1fr); }
+	.looks .pick { flex-direction: row; }
+	.also { grid-template-columns: 1fr 1fr; }
+	.plank { flex-basis: 230px; }
+	.battle { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+	.battle video { order: -1; }
+	.climb { height: 400px; gap: 6px; }
+	.climb span { font-size: 19px; }
 }
-@media (max-width: 600px) {
+@media (max-width: 700px) {
 	body { font-size: 19px; }
 	.framed { border-width: 3px; }
 	.wrap { width: calc(100% - 36px); }
+	h2 { font-size: 36px; }
 	.top { padding-top: 22px; }
 	.say { font-size: 20px; }
-	.view img { margin-top: -6px; }
-	.get { margin-top: -14px; }
-	.intro { padding: 44px 0 54px; font-size: 22px; }
-	h2 { font-size: 34px; }
+	.view video { margin-top: -6px; }
+	.paper > .get { padding-top: 26px; }
+	.own { font-size: 23px; }
+	.intro { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 48px; font-size: 21px; }
+	.ashore, .also { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-top: 48px; }
+	.ashore > :last-child { margin-top: 0; }
+	.battle { padding-top: 56px; }
+	.plank { flex-basis: 310px; }
+	.ships { padding: 48px 0 64px; gap: 24px; }
+	.fleet { font-size: 17px; }
+	.table { aspect-ratio: 4 / 3; margin-block: 22px 16px; }
+	.pick { gap: 2px 20px; }
+	.pick button { font-size: 23px; }
+	.charts .count { padding-bottom: 64px; }
+	/* The promotions pass by, one at a time. */
+	.climb { width: 100%; height: auto; gap: 12px; padding: 0 18px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 18px; }
+	.climb li, .climb .on { flex: 0 0 72%; scroll-snap-align: start; }
+	.climb img { flex: none; aspect-ratio: 5 / 6; height: auto; }
+	.climb span, .climb .on span { height: auto; padding-top: 8px; color: inherit; font-size: 25px; }
+	.looks, .start, .again { padding-top: 68px; }
 	.both .wheel { width: 68px; margin: -34px 0 0 -34px; }
-	.pictures, .scrolls, .install { padding-top: 58px; }
-	.scrolls { width: calc(100% - 12px); }
-	.pictures, .three { grid-template-columns: minmax(0, 1fr); }
-	.scroll { padding: calc(190 * var(--px)) calc(96 * var(--px)) calc(190 * var(--px)); }
+	footer.wrap { padding-top: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	.climb li, .table .laid { transition: none; }
 }
 </style>
 </head>
@@ -128,30 +201,115 @@ footer p { max-width: 46em; margin-inline: auto; text-wrap: balance; }
 <header class="top">
 	<h1><img class="title" src="images/title.webp" width="1200" height="228" alt="Havets Hersker"></h1>
 	<p class="say">The strategy game of 1997 about trade and war at sea, made anew</p>
-	<div class="view"><img src="images/harbor.webp" width="2560" height="1074" fetchpriority="high" alt="A walled town above its harbor, with a fort, a trading office, and a fleet of five ships at anchor"></div>
+	<div class="view"><video data-film="harbor" poster="images/harbor.webp" width="1920" height="806" muted loop playsinline preload="none" aria-label="A walled town above its harbor, with a fort, a trading office, and a fleet of five ships at anchor"></video></div>
 </header>
 
+<div class="paper">
 <div class="get wrap">
-	<nav aria-label="Download">
-		<a class="plank" id="windows" href="https://github.com/second-voyage/havets-hersker/releases/latest"><b>Windows</b><small>zip</small></a>
-		<a class="plank" id="mac" href="https://github.com/second-voyage/havets-hersker/releases/latest"><b>macOS</b><small>zip</small></a>
-		<a class="plank" id="linux" href="https://github.com/second-voyage/havets-hersker/releases/latest"><b>Linux</b><small>tar.gz</small></a>
+	<nav class="planks" aria-label="Download">
+		<a class="plank" data-system="windows" href="https://github.com/second-voyage/havets-hersker/releases/latest"><b>Windows</b><small>zip</small></a>
+		<a class="plank" data-system="mac" href="https://github.com/second-voyage/havets-hersker/releases/latest"><b>macOS</b><small>zip</small></a>
+		<a class="plank" data-system="linux" href="https://github.com/second-voyage/havets-hersker/releases/latest"><b>Linux</b><small>tar.gz</small></a>
 	</nav>
-	<p class="status">In active development</p>
-	<p class="version" id="version">Free, for your own copy of the original</p>
+	<p class="own">It is free, and it needs <a href="#original">your own copy of the original</a></p>
+	<p class="version"><span id="version">In active development</span> <button class="films" id="films" hidden></button></p>
 </div>
 
 <main>
 	<div class="intro wrap">
-		<p>Around the year 1500 you lead a seafaring nation. You carry goods from port to port, build trading offices and workshops, and fit out a fleet. With your rivals you make treaties, or you fight them at sea and take their ports.</p>
+		<p>Around the year 1500 you lead a seafaring nation, with a home port and a little gold. Up to three rivals want the same seas as you. You carry goods between the ports, make treaties, build a fleet, and take from the others what they will not sell.</p>
 		<p>The remake follows <i>Herrscher der Meere</i>, in Norway <i>Havets Hersker</i>, screen by screen. Its rules and its computer opponents are recovered from the original program, not guessed.</p>
 	</div>
+
+	<div class="ashore wrap">
+		<section>
+			<img class="framed" src="images/kontor.webp" width="1280" height="960" loading="lazy" alt="The merchant in London: the storage, the hold of the ship, and the market, side by side">
+			<h2>Trade</h2>
+			<p>Every port makes goods of its own and is short of others. Buy where they are cheap and sell where they are needed, or give a fleet the task and let its officers do the trading.</p>
+		</section>
+		<section>
+			<img class="framed" src="images/town-ny.webp" width="1280" height="960" loading="lazy" alt="Workshops among the fields outside a town with red roofs">
+			<h2>Build</h2>
+			<p>Put up workshops outside the towns and a shipyard of your own, and make the fort stronger while there is peace. A town grows with the work you give it.</p>
+		</section>
+	</div>
+
+	<section class="battle wrap">
+		<div>
+			<h2>Fight</h2>
+			<p>When two fleets meet, take the helm yourself or leave it to your officers. Mind the wind, bring your guns to bear, and sink the enemy or board them.</p>
+		</div>
+		<video class="framed" data-film="battle" poster="films/battle.webp" width="1200" height="952" muted loop playsinline preload="none" aria-label="Four ships with blue sails and four with red sails fire at each other"></video>
+	</section>
+
+	<section class="ships wrap">
+		<figure>
+			<video class="framed" id="ship" data-film="galleon" poster="films/galleon.webp" width="960" height="720" muted loop playsinline preload="none" aria-label="The ship at sea"></video>
+			<figcaption id="about" aria-live="polite"><b>Galleon</b> Strong enough for silver and gold, and with a few more like her she need fear nobody.</figcaption>
+		</figure>
+		<div>
+			<h2>Five ships</h2>
+			<table class="fleet">
+				<thead><tr><th scope="col">Ship</th><th scope="col">Crew</th><th scope="col">Guns</th><th scope="col">Tons</th><th scope="col">Knots</th><th scope="col">Gold</th></tr></thead>
+				<tbody>
+					<tr data-ship="brig" data-about="Small, quick and cheap. Made for scouting and for privateers."><th scope="row"><button>Brig</button></th><td>60</td><td>6</td><td>80</td><td>12</td><td>5,000</td></tr>
+					<tr data-ship="corvette" data-about="A smaller frigate, still fit for war. She scouts, carries word and guards the others."><th scope="row"><button>Corvette</button></th><td>120</td><td>14</td><td>160</td><td>10</td><td>14,000</td></tr>
+					<tr data-ship="frigate" data-about="Guards your merchantmen and hunts down the enemy’s."><th scope="row"><button>Frigate</button></th><td>200</td><td>20</td><td>300</td><td>9</td><td>18,000</td></tr>
+					<tr data-ship="fluyt" data-about="A merchant ship and nothing else. She carries as much as a frigate for little more than half the price."><th scope="row"><button>Flute</button></th><td>200</td><td>6</td><td>300</td><td>6</td><td>10,000</td></tr>
+					<tr class="on" data-ship="galleon" data-about="Strong enough for silver and gold, and with a few more like her she need fear nobody."><th scope="row"><button>Galleon</button></th><td>260</td><td>26</td><td>550</td><td>7</td><td>30,000</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<section class="charts">
+		<div class="wrap">
+			<h2>Eleven charts</h2>
+			<p>The Baltic, the whole world of 1500, and nine more that are the game’s own.</p>
+		</div>
+		<div class="table" id="table">
+			<img src="images/table.webp" width="2560" height="1080" loading="lazy" alt="The chart of the world on the captain’s table, between a compass, a spyglass, a purse and a letter">
+			<img class="laid" width="1200" height="900" alt="">
+		</div>
+		<div class="wrap">
+			<ul class="pick" id="charts" aria-label="Charts">
+				<li><button aria-pressed="true" data-chart="1" data-ports="38">Historical</button></li>
+				<li><button data-chart="11" data-ports="26">Baltic Sea</button></li>
+				<li><button data-chart="2" data-ports="37">Riesland</button></li>
+				<li><button data-chart="3" data-ports="38">Castilo</button></li>
+				<li><button data-chart="4" data-ports="38">Atlantis</button></li>
+				<li><button data-chart="5" data-ports="39">Viking</button></li>
+				<li><button data-chart="6" data-ports="39">Devil’s Bay</button></li>
+				<li><button data-chart="7" data-ports="40">Passage</button></li>
+				<li><button data-chart="8" data-ports="39">Death’s Bay</button></li>
+				<li><button data-chart="9" data-ports="38">Paradise</button></li>
+				<li><button data-chart="10" data-ports="37">Eldorado</button></li>
+			</ul>
+			<p class="count" id="count" aria-live="polite">38 ports</p>
+		</div>
+	</section>
+
+	<section class="ranks">
+		<div class="wrap">
+			<h2>From Merchant to Ruler of the Seas</h2>
+			<p>You begin as a Merchant. Win battles, trade at a profit, make treaties and carry out the king’s missions, and you rise seven times.</p>
+		</div>
+		<ul class="climb" id="climb">
+			<li style="--man: 65%"><button><img src="images/rank1.webp" width="960" height="720" loading="lazy" alt="In a red cloak before a tall town house"><span>Trader</span></button></li>
+			<li style="--man: 59%"><button><img src="images/rank2.webp" width="960" height="720" loading="lazy" alt="In purple on the quay, with a sealed letter in hand"><span>Fleet Captain</span></button></li>
+			<li style="--man: 32%"><button><img src="images/rank3.webp" width="960" height="720" loading="lazy" alt="With a gold chain and a mace before a castle"><span>Baron</span></button></li>
+			<li style="--man: 74%"><button><img src="images/rank4.webp" width="960" height="720" loading="lazy" alt="In a wide white ruff by the fountain of a garden"><span>Duke</span></button></li>
+			<li class="on" style="--man: 77%"><button><img src="images/rank5.webp" width="960" height="720" loading="lazy" alt="With a yellow sash, the fleet at anchor behind"><span>Admiral</span></button></li>
+			<li style="--man: 79%"><button><img src="images/rank6.webp" width="960" height="720" loading="lazy" alt="In gold and purple by the coach in a palace court"><span>Viceroy</span></button></li>
+			<li style="--man: 24%"><button><img src="images/rank7.webp" width="960" height="720" loading="lazy" alt="In ermine in a painted hall"><span>Ruler of the Seas</span></button></li>
+		</ul>
+	</section>
 
 	<section class="looks wrap">
 		<div>
 			<div class="both framed" id="both">
 				<img src="images/town-classic.webp" width="1280" height="960" loading="lazy" alt="A town and its workshops in the classic look">
-				<img class="over" src="images/town-ny.webp" width="1280" height="960" loading="lazy" alt="The same town in the new look">
+				<img class="over" src="images/town-ny.webp" width="1280" height="960" loading="lazy" alt="The same in the new look">
 				<img class="wheel" src="images/wheel.webp" width="216" height="216" alt="">
 				<input type="range" min="0" max="100" value="50" aria-label="How much of the picture is in the classic look">
 			</div>
@@ -161,99 +319,197 @@ footer p { max-width: 46em; margin-inline: auto; text-wrap: balance; }
 			<h2>Two looks</h2>
 			<p>Classic is the original’s own pictures, which your graphics card makes four times as sharp. New is every screen drawn again, after the original’s.</p>
 			<p>You can switch whenever you like, also in the middle of a game.</p>
+			<ul class="pick" id="screens" aria-label="Screens">
+				<li><button aria-pressed="true" data-screen="town">The town</button></li>
+				<li><button data-screen="harbor">The harbor</button></li>
+				<li><button data-screen="chart">The chart</button></li>
+			</ul>
 		</div>
 	</section>
 
-	<ul class="pictures wrap" aria-label="Pictures of the game in the new look">
-		<li><figure><img class="framed" src="images/chart.webp" width="1920" height="1080" loading="lazy" alt="The sea chart around Britain, with a fleet’s orders and stores on a scroll"><figcaption>A fleet leaves England</figcaption></figure></li>
-		<li><figure><img class="framed" src="images/harbor-boards.webp" width="1280" height="720" loading="lazy" alt="London’s harbor with a ship being fitted out"><figcaption>Fitting out in London</figcaption></figure></li>
-		<li><figure><img class="framed" src="images/battle.webp" width="1040" height="585" loading="lazy" alt="Ships with blue sails and ships with red sails fire at each other"><figcaption>A battle at sea</figcaption></figure></li>
-	</ul>
+	<dl class="also wrap">
+		<div><dt>Up to four players</dt><dd>Take turns at the same machine, or let the computer have the other nations. Online play is built, but has not been tried between two machines yet.</dd></div>
+		<div><dt>Three ways to win</dt><dd>Grow rich, hold a number of ports, or leave nobody else at sea. You choose before you start.</dd></div>
+		<div><dt>Pirates</dt><dd>They lie in wait for a full hold. Find a captain among them who will sail for you, and half of what they take is yours.</dd></div>
+		<div><dt>Five languages</dt><dd>English, and the Norwegian, Swedish, Danish and Finnish your copy has, each of these with its own speech.</dd></div>
+		<div><dt>Films, music and speech</dt><dd>The original’s, from your own copy. The new look has films of its own, all but the intro.</dd></div>
+		<div><dt>A little more comfort</dt><dd>Wide windows, quick save and quick load, and a saved game every month.</dd></div>
+	</dl>
 
-	<div class="scrolls wrap">
-		<section><div class="scroll">
-			<h2>In the game</h2>
-			<dl>
-				<dt>Eleven charts</dt><dd>The Baltic, the whole world of 1500, and nine more.</dd>
-				<dt>Friends on the same machine</dt><dd>Take turns in a hot seat, or play alone against the computer. Online play is built, but has not been tried between two machines yet.</dd>
-				<dt>Five languages</dt><dd>It starts in English. Open Settings on the start menu and turn Language for the Norwegian, Swedish, Danish and Finnish your copy has, each with its own speech.</dd>
-				<dt>Films, music and speech</dt><dd>All of the original’s, from your own copy.</dd>
-				<dt>A little more comfort</dt><dd>Wide windows, quick save and quick load, and a saved game every month.</dd>
-			</dl>
-		</div></section>
-		<section><div class="scroll">
+	<section class="start wrap" id="original">
+		<div>
 			<h2>You need the original</h2>
-			<p>You need your own copy of the original: the game reads it once and changes nothing in it.</p>
+			<p>The game reads your own copy once, on its first start, and changes nothing in it.</p>
 			<p>It has to be version 1.3, in one of its Nordic editions: <i>Havets Hersker</i>, <i>Havets Vargar</i>, <i>Havets Herre</i> or <i>Merien Valtias</i>. The disc will do, an image of it, or a folder with its files. The German <i>Herrscher der Meere</i> will not.</p>
 			<ol class="steps">
 				<li>Download the game for your system and unpack it.</li>
 				<li>Start it and point at your copy. It only asks the first time.</li>
 				<li>Let your graphics card sharpen the pictures, or play at once and leave that for another day.</li>
 			</ol>
-		</div></section>
-	</div>
-
-	<section class="install wrap">
-		<h2>Install</h2>
-		<div class="three">
-			<div><h3>Windows</h3><p>Start Havets Hersker.exe. If Windows does not know it, choose More info, then Run anyway.</p></div>
-			<div><h3>macOS</h3><p>Open Havets Hersker.app, on Apple Silicon or Intel. Apple has checked it, so it opens like any other app.</p></div>
-			<div><h3>Linux</h3><p>Start HavetsHersker.x86_64.</p></div>
-			<div><h3>New versions</h3><p>Download them here. The game does not have to read your copy again, unless it says so.</p></div>
-			<div><h3>Your saved games</h3><p>They stay in a folder of their own, apart from the game and from your copy.</p></div>
+		</div>
+		<div class="install">
+			<div data-system="windows"><h3>On Windows</h3><p>Start Havets Hersker.exe. If Windows does not know it, choose More info, then Run anyway.</p></div>
+			<div data-system="mac"><h3>On macOS</h3><p>Open Havets Hersker.app, on Apple Silicon or Intel. Apple has checked it, so it opens like any other app.</p></div>
+			<div data-system="linux"><h3>On Linux</h3><p>Start HavetsHersker.x86_64.</p></div>
+			<div><h3>New versions</h3><p>Download them here. Your saved games stay in a folder of their own, and the game does not have to read your copy again unless it says so.</p></div>
 			<div><h3>From source</h3><p>It is made with Godot. <a href="https://github.com/second-voyage/havets-hersker#from-source">How to run it</a></p></div>
 		</div>
 	</section>
-</main>
 
-<footer class="wrap">
-	<ul>
-		<li><a href="https://github.com/second-voyage/havets-hersker">GitHub</a></li>
-		<li><a href="https://github.com/second-voyage/havets-hersker/releases">All versions</a></li>
-		<li><a href="https://github.com/second-voyage/havets-hersker/issues">Report a mistake</a></li>
-		<li><a href="https://github.com/second-voyage/havets-hersker/blob/master/CREDITS.md">Credits</a></li>
-		<li><a href="https://github.com/second-voyage/havets-hersker/blob/master/LICENSE">License</a></li>
-		<li><a href="https://2ndvoyage.com/">More games</a></li>
-	</ul>
-	<p>Herrscher der Meere was designed by Jens Peter Evers and Matthias Koranda and produced by Attic Entertainment Software in 1997. Target Games produced the Scandinavian edition. This remake is a fan project and is not connected to them.</p>
-</footer>
+	<div class="get again wrap">
+		<nav class="planks" aria-label="Download again">
+			<a class="plank" data-system="windows" href="https://github.com/second-voyage/havets-hersker/releases/latest"><b>Windows</b><small>zip</small></a>
+			<a class="plank" data-system="mac" href="https://github.com/second-voyage/havets-hersker/releases/latest"><b>macOS</b><small>zip</small></a>
+			<a class="plank" data-system="linux" href="https://github.com/second-voyage/havets-hersker/releases/latest"><b>Linux</b><small>tar.gz</small></a>
+		</nav>
+	</div>
+
+	<footer class="wrap">
+		<ul>
+			<li><a href="https://github.com/second-voyage/havets-hersker">GitHub</a></li>
+			<li><a href="https://github.com/second-voyage/havets-hersker/releases">All versions</a></li>
+			<li><a href="https://github.com/second-voyage/havets-hersker/issues">Report a mistake</a></li>
+			<li><a href="https://github.com/second-voyage/havets-hersker/blob/master/CREDITS.md">Credits</a></li>
+			<li><a href="https://github.com/second-voyage/havets-hersker/blob/master/LICENSE">License</a></li>
+			<li><a href="https://2ndvoyage.com/">More games</a></li>
+		</ul>
+		<p>Herrscher der Meere was designed by Jens Peter Evers and Matthias Koranda and produced by Attic Entertainment Software in 1997. Target Games produced the Scandinavian edition. This remake is a fan project and is not connected to them.</p>
+	</footer>
+</main>
+</div>
 
 <script>
+const $ = (id) => document.getElementById(id);
 const systems = { windows: /-Windows-x64\.zip$/, mac: /-macOS-universal\.zip$/, linux: /-Linux-x64\.tar\.gz$/ };  // how the names in a release end (tools/make_release.sh)
+const planks = (id) => document.querySelectorAll(`.plank[data-system=${id}]`);
 
 function show(release) {
 	for (const [id, ending] of Object.entries(systems)) {
-		const link = document.getElementById(id), file = release.assets.find((one) => ending.test(one.name));
+		const file = release.assets.find((one) => ending.test(one.name));
 		if (!file) continue;
-		link.href = file.browser_download_url;
-		link.querySelector("small").textContent = `${Math.round(file.size / 1048576)} MB, ${id === "linux" ? "tar.gz" : "zip"}`;
+		for (const link of planks(id)) {
+			link.href = file.browser_download_url;
+			link.querySelector("small").textContent = `${Math.round(file.size / 1048576)} MB, ${id === "linux" ? "tar.gz" : "zip"}`;
+		}
 	}
 	const notes = document.createElement("a");
 	notes.href = release.html_url;
 	notes.textContent = "What changed";
 	const day = new Date(release.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-	document.getElementById("version").replaceChildren(`Version ${release.tag_name.replace(/^v/, "")}, ${day} `, notes);
+	$("version").replaceChildren(`In active development. Version ${release.tag_name.replace(/^v/, "")}, ${day}`, notes);
 }
 
 function show_none() {
 	for (const id in systems) {
-		document.getElementById(id).removeAttribute("href");
-		document.getElementById(id).querySelector("small").textContent = "coming soon";
+		for (const link of planks(id)) {
+			link.removeAttribute("href");
+			link.querySelector("small").textContent = "coming soon";
+		}
 	}
-	document.getElementById("version").textContent = "The first version is on its way";
+	$("version").textContent = "In active development. The first version is on its way";
 }
 
-// The visitor's own system is lit.
+// The visitor's own system is lit, and its words come first.
 const system = navigator.userAgentData?.platform || navigator.platform;
-const is_tablet = navigator.maxTouchPoints > 1 && /Mac/.test(system);
-const mine = /Win/.test(system) ? "windows" : /Mac/.test(system) && !is_tablet ? "mac" : /Linux/.test(system) && !/Android/.test(navigator.userAgent) ? "linux" : "";
-if (mine) document.getElementById(mine).classList.add("mine");
+const is_tablet = navigator.maxTouchPoints > 1 && /mac/i.test(system);
+const mine = /Win/.test(system) ? "windows" : /mac/i.test(system) && !is_tablet ? "mac" : /Linux/.test(system) && !/Android/.test(navigator.userAgent) ? "linux" : "";
+if (mine) for (const each of document.querySelectorAll(`[data-system=${mine}]`)) each.classList.add("mine");
 
-// The wheel goes along the town, from one look to the other.
-const both = document.getElementById("both"), wheel = both.querySelector("input");
+// The films run while they are seen, and are not fetched before. They stand still for those who want little motion or few bytes, until they are asked for; on a small screen the harbor is a picture.
+const films = [...document.querySelectorAll("video[data-film]")].filter((film) => film.dataset.film !== "harbor" || innerWidth > 700);
+const seen = new Set();
+let running = !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData;
+
+function run(film) {
+	if (!running || !seen.has(film)) return film.pause();
+	if (film.dataset.has !== film.dataset.film) {
+		film.dataset.has = film.dataset.film;
+		film.replaceChildren(...[["webm", 'video/webm; codecs="av01.0.08M.08"'], ["mp4", "video/mp4"]].map(([end, type]) => {
+			const source = document.createElement("source");
+			source.src = `films/${film.dataset.film}.${end}`;
+			source.type = type;
+			return source;
+		}));
+		film.load();
+	}
+	film.play().catch(() => {});  // a browser that will not play it keeps the picture
+}
+
+const watch = new IntersectionObserver((entries) => {
+	for (const { target, isIntersecting } of entries) {
+		seen[isIntersecting ? "add" : "delete"](target);
+		run(target);
+	}
+}, { rootMargin: "120px" });
+for (const film of films) watch.observe(film);
+
+function name_films() { $("films").textContent = running ? "Stop the films" : "Play the films"; }
+$("films").hidden = false;
+$("films").addEventListener("click", () => { running = !running; name_films(); films.forEach(run); });
+name_films();
+
+// A row of buttons of which one is pressed.
+function choose(list, change) {
+	list.addEventListener("click", ({ target }) => {
+		const button = target.closest("button");
+		if (!button) return;
+		for (const each of list.querySelectorAll("button")) each.setAttribute("aria-pressed", each === button);
+		change(button);
+	});
+}
+
+// The fleet's rows show their ship.
+const rows = document.querySelectorAll(".fleet tbody tr"), ship = $("ship");
+for (const row of rows) {
+	row.addEventListener("click", () => {
+		for (const each of rows) {
+			each.classList.toggle("on", each === row);
+			each.querySelector("button").setAttribute("aria-pressed", each === row);
+		}
+		const name = document.createElement("b");
+		name.textContent = row.querySelector("button").textContent;
+		$("about").replaceChildren(name, ` ${row.dataset.about}`);
+		ship.poster = `films/${row.dataset.ship}.webp`;
+		ship.dataset.film = row.dataset.ship;
+		ship.replaceChildren();
+		ship.load();
+		run(ship);
+	});
+	row.querySelector("button").setAttribute("aria-pressed", row.matches(".on"));
+}
+
+// A chart is laid on the table when it is there.
+const laid = $("table").querySelector(".laid");
+choose($("charts"), async ({ dataset, textContent }) => {
+	$("count").textContent = `${dataset.ports} ports`;
+	const chart = new Image();
+	chart.src = `images/chart${dataset.chart}.webp`;
+	await chart.decode().catch(() => {});
+	if ($("charts").querySelector("[aria-pressed=true]").dataset.chart !== dataset.chart) return;
+	laid.src = chart.src;
+	laid.alt = `The chart ${textContent}`;
+	laid.classList.add("on");
+});
+
+// The promotion that is pointed at, or chosen, opens.
+const climb = $("climb");
+function open_rank(event) {
+	const rank = event.target.closest("li");
+	if (rank) for (const each of climb.children) each.classList.toggle("on", each === rank);
+}
+for (const kind of ["pointerover", "focusin", "click"]) climb.addEventListener(kind, open_rank);
+
+// The wheel goes along the picture, from one look to the other.
+const both = $("both"), wheel = both.querySelector("input");
 wheel.addEventListener("input", () => {
 	both.style.setProperty("--at", `${wheel.value}%`);
 	both.style.setProperty("--turn", wheel.value);
+});
+choose($("screens"), ({ dataset, textContent }) => {
+	const [classic, anew] = both.querySelectorAll("img");
+	classic.src = `images/${dataset.screen}-classic.webp`;
+	classic.alt = `${textContent} in the classic look`;
+	anew.src = `images/${dataset.screen}-ny.webp`;
 });
 
 fetch("https://api.github.com/repos/second-voyage/havets-hersker/releases/latest")
