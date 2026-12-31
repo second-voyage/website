@@ -420,17 +420,28 @@ const films = [...document.querySelectorAll("video[data-film]")].filter((film) =
 const seen = new Set();
 let running = !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData;
 
-function run(film) {
-	if (!running || !seen.has(film)) return film.pause();
-	if (film.dataset.has !== film.dataset.film) {
-		film.dataset.has = film.dataset.film;
-		film.replaceChildren(...[["webm", 'video/webm; codecs="av01.0.08M.08"'], ["mp4", "video/mp4"]].map(([end, type]) => {
-			const source = document.createElement("source");
-			source.src = `films/${film.dataset.film}.${end}`;
-			source.type = type;
-			return source;
+// A film is fetched whole and played from memory: Safari plays none from a server that cannot send a part of a file, as ours cannot.
+const ending = document.createElement("video").canPlayType('video/webm; codecs="av01.0.08M.08"') ? "webm" : "mp4";
+const fetched = new Map();
+function fetch_film(name) {
+	const file = `films/${name}.${ending}`;
+	if (!fetched.has(name)) {
+		fetched.set(name, fetch(file).then((answer) => answer.ok ? answer.blob() : Promise.reject()).then(URL.createObjectURL).catch(() => {
+			fetched.delete(name);
+			return file;
 		}));
-		film.load();
+	}
+	return fetched.get(name);
+}
+
+async function run(film) {
+	const name = film.dataset.film, wanted = () => running && seen.has(film) && film.dataset.film === name;
+	if (!wanted()) return film.pause();
+	if (film.dataset.has !== name) {
+		const source = await fetch_film(name);
+		if (!wanted()) return;
+		if (film.dataset.has !== name) film.src = source;
+		film.dataset.has = name;
 	}
 	film.play().catch(() => {});  // a browser that will not play it keeps the picture
 }
@@ -471,8 +482,9 @@ for (const row of rows) {
 		$("about").replaceChildren(name, ` ${row.dataset.about}`);
 		ship.poster = `films/${row.dataset.ship}.webp`;
 		ship.dataset.film = row.dataset.ship;
-		ship.replaceChildren();
+		ship.removeAttribute("src");
 		ship.load();
+		delete ship.dataset.has;
 		run(ship);
 	});
 	row.querySelector("button").setAttribute("aria-pressed", row.matches(".on"));
